@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مطعم رايس مغنية | مطبخ جزائري بلمسة مغربية</title>
+<meta name="description" content="مطعم رايس في مغنية: مطبخ جزائري بلمسة مغربية. اطلب الآن مع خدمة توصيل سريعة في مغنية ونواحيها.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#0f1b2d; --night2:#16263d; --night3:#1d3250;
+  --gold:#e0a93b; --gold2:#f3c868; --teal:#2bb3a3; --red:#c2412d;
+  --ivory:#f3ead7; --mute:#a9b4c4; --line:rgba(224,169,59,.25);
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:Tajawal,"Segoe UI",Tahoma,sans-serif;background:var(--night);color:var(--ivory);line-height:1.7;font-size:16px;
+  padding-bottom:env(safe-area-inset-bottom,0)}
+h1,h2,h3{font-family:"Reem Kufi",Tajawal,serif;font-weight:700;line-height:1.25}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;color:inherit;background:none}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:3px;border-radius:8px}
+.wrap{width:min(1100px,100% - 32px);margin-inline:auto}
+section{padding:72px 0}
+.sec-title{font-size:clamp(1.7rem,4vw,2.4rem);color:var(--gold2);margin-bottom:8px}
+.sec-sub{color:var(--mute);margin-bottom:32px;max-width:60ch}
+
+/* zellige divider + pattern */
+.zel{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cg fill='none' stroke='%23e0a93b' stroke-opacity='.13'%3E%3Crect x='20' y='20' width='40' height='40'/%3E%3Crect x='20' y='20' width='40' height='40' transform='rotate(45 40 40)'/%3E%3Ccircle cx='40' cy='40' r='7'/%3E%3C/g%3E%3C/svg%3E")}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 26px;border-radius:999px;font-weight:700;font-size:1.05rem;min-height:48px;transition:transform .15s,background .2s}
+.btn:active{transform:scale(.97)}
+.btn-gold{background:var(--gold);color:#1b1305}
+.btn-gold:hover{background:var(--gold2)}
+.btn-line{border:2px solid var(--gold);color:var(--gold2)}
+.btn-line:hover{background:rgba(224,169,59,.12)}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(15,27,45,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:"Reem Kufi",serif;font-size:1.35rem;color:var(--gold2);font-weight:700}
+.logo small{color:var(--mute);font-family:Tajawal;font-size:.75rem;font-weight:400;margin-inline-start:8px}
+.links{display:flex;gap:22px;align-items:center}
+.links a{color:var(--ivory);opacity:.85}
+.links a:hover{color:var(--gold2);opacity:1}
+.nav .btn{padding:8px 18px;min-height:40px;font-size:.95rem}
+@media(max-width:760px){.links a:not(.btn){display:none}.logo small{display:none}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:56px 0 72px;text-align:center;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse at 50% 30%,var(--night3),var(--night) 70%)}
+.hero .zel{position:absolute;inset:0;z-index:-1;opacity:.8}
+.star{position:absolute;left:50%;top:46%;width:min(720px,150vw);aspect-ratio:1;translate:-50% -50%;z-index:-1;opacity:.9}
+.star g{transform-origin:200px 200px}
+.s1{animation:spin 90s linear infinite}
+.s2{animation:spin 140s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.badge{display:inline-block;padding:6px 18px;border:1px solid var(--line);border-radius:999px;background:rgba(15,27,45,.7);color:var(--gold2);font-size:.95rem;margin-bottom:22px}
+.hero h1{font-size:clamp(3rem,11vw,6.5rem);color:var(--ivory);text-shadow:0 4px 30px rgba(15,27,45,.9)}
+.hero h1 span{display:block;font-size:.42em;color:var(--gold);letter-spacing:.04em;margin-top:6px}
+.hero p.lead{font-size:clamp(1.05rem,2.6vw,1.35rem);margin:22px auto 30px;max-width:34em;text-shadow:0 2px 14px var(--night)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:center;margin-top:38px;color:var(--mute);font-size:.98rem}
+.facts b{color:var(--gold2);font-size:1.15rem}
+.hero .in>*{animation:rise .8s both}
+.hero .in>*:nth-child(2){animation-delay:.12s}.hero .in>*:nth-child(3){animation-delay:.24s}
+.hero .in>*:nth-child(4){animation-delay:.36s}.hero .in>*:nth-child(5){animation-delay:.48s}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}}
+
+/* hours */
+.hours{padding:32px 0 24px}
+.hbox{background:linear-gradient(160deg,var(--night3),var(--night2));border:2px solid var(--gold);border-radius:var(--r);padding:22px 24px}
+.hhead{display:flex;flex-wrap:wrap;gap:10px 18px;justify-content:space-between;align-items:center;margin-bottom:14px}
+.hhead h2{font-size:1.6rem;color:var(--gold2)}
+.status{padding:6px 16px;border-radius:999px;font-weight:700;font-size:.98rem}
+.status.ok{background:rgba(37,211,102,.15);color:#7dffa8}
+.status.no{background:rgba(194,65,45,.2);color:#ffb3a5}
+.hrow{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;padding:12px 0;border-top:1px solid var(--line);align-items:baseline}
+.hrow .days{font-size:1.1rem}
+.hrow .time{font-family:"Reem Kufi",serif;font-size:clamp(1.3rem,4.5vw,1.9rem);color:var(--ivory);font-weight:700}
+.hrow.off .time{color:#ffb3a5}
+/* qr */
+.qrbox{display:flex;gap:24px;align-items:center;margin-top:24px;background:var(--night2);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.qrbox[hidden]{display:none}
+.qrbox h3{font-size:1.3rem;color:var(--gold2)}
+.qrbox p{color:var(--mute);max-width:36ch}
+.qrimg{background:#fff;padding:12px;border-radius:14px;line-height:0;flex:none}
+@media(max-width:560px){.qrbox{flex-direction:column;text-align:center}}
+/* services */
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.card{background:var(--night2);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.card h3{font-size:1.25rem;color:var(--gold2);margin-bottom:6px}
+.card p{color:var(--mute);font-size:.97rem}
+.card .ic{font-size:2rem;margin-bottom:8px;display:block}
+
+/* signature */
+.sig{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.dish{position:relative;background:linear-gradient(160deg,var(--night3),var(--night2));border:1px solid var(--line);border-radius:var(--r);padding:26px 22px 22px;overflow:hidden}
+.dish::after{content:"";position:absolute;inset-inline-start:-40px;top:-40px;width:120px;height:120px;border:1px solid var(--line);transform:rotate(45deg);border-radius:12px}
+.dish .fr{color:var(--teal);font-size:.9rem;direction:ltr;text-align:right}
+.dish h3{font-size:1.5rem;margin:4px 0 8px}
+.dish p{color:var(--mute);font-size:.95rem;margin-bottom:14px}
+.price{display:inline-block;background:var(--gold);color:#1b1305;font-weight:700;padding:3px 14px;border-radius:999px;font-size:.95rem}
+
+/* menu */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;margin-bottom:18px;scrollbar-width:thin;position:sticky;top:64px;z-index:5;background:var(--night);padding-top:10px}
+.tab{flex:none;padding:10px 20px;border-radius:999px;border:1px solid var(--line);color:var(--ivory);white-space:nowrap;min-height:44px}
+.tab[aria-selected=true]{background:var(--gold);color:#1b1305;border-color:var(--gold);font-weight:700}
+.note{background:rgba(43,179,163,.12);border:1px dashed var(--teal);border-radius:12px;padding:10px 16px;margin-bottom:16px;font-size:.95rem}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:12px}
+.item{display:flex;align-items:center;gap:12px;background:var(--night2);border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:14px 16px}
+.item .t{flex:1;min-width:0}
+.item .t b{display:block;font-size:1.08rem}
+.item .t small{color:var(--teal);direction:ltr;display:block;text-align:right;font-size:.85rem}
+.item .p{color:var(--gold2);font-weight:700;white-space:nowrap}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:40px;height:40px;border-radius:50%;background:var(--night3);border:1px solid var(--line);font-size:1.25rem;line-height:1}
+.qty button.add{background:var(--gold);color:#1b1305;border-color:var(--gold);font-weight:700}
+.qty span{min-width:22px;text-align:center;font-weight:700}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch}
+@media(max-width:820px){.contact{grid-template-columns:1fr}}
+.clist{display:grid;gap:12px;align-content:start}
+.crow{display:flex;gap:14px;align-items:center;background:var(--night2);border:1px solid var(--line);border-radius:14px;padding:14px 18px;min-height:64px;transition:border-color .2s}
+a.crow:hover{border-color:var(--gold)}
+.crow .ic{font-size:1.6rem;flex:none}
+.crow small{display:block;color:var(--mute);font-size:.82rem}
+.crow b{direction:ltr;unicode-bidi:plaintext;word-break:break-all}
+.map{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);min-height:340px}
+.map iframe{width:100%;height:100%;min-height:340px;border:0;filter:saturate(.85) contrast(.95)}
+footer{border-top:1px solid var(--line);padding:28px 0 110px;text-align:center;color:var(--mute);font-size:.92rem}
+
+/* cart */
+.fab{position:fixed;inset-inline:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;display:none;justify-content:space-between;align-items:center;background:var(--gold);color:#1b1305;border-radius:999px;padding:14px 24px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.5);max-width:520px;margin-inline:auto}
+.fab.on{display:flex;animation:rise .35s}
+.sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:70;display:none}
+.sheet-bg.on{display:block}
+.sheet{position:fixed;z-index:80;bottom:0;inset-inline:0;max-width:560px;margin-inline:auto;max-height:92vh;overflow:auto;background:var(--night2);border:1px solid var(--line);border-radius:24px 24px 0 0;padding:22px 20px calc(24px + env(safe-area-inset-bottom,0px));transform:translateY(105%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.sheet.on{transform:none}
+@media(min-width:700px){.sheet{bottom:5vh;border-radius:24px;max-height:90vh}}
+.sheet h2{color:var(--gold2);margin-bottom:14px;display:flex;justify-content:space-between;align-items:center}
+.x{width:44px;height:44px;border-radius:50%;background:var(--night3);font-size:1.2rem}
+.line{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.07);align-items:center}
+.total{display:flex;justify-content:space-between;font-size:1.2rem;font-weight:700;padding:14px 0;color:var(--gold2)}
+.mode{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 14px}
+.mode label{cursor:pointer}
+.mode input{position:absolute;opacity:0}
+.mode span{display:block;text-align:center;padding:12px;border:2px solid var(--line);border-radius:14px;font-weight:700}
+.mode input:checked+span{border-color:var(--gold);background:rgba(224,169,59,.15);color:var(--gold2)}
+.mode input:focus-visible+span{outline:3px solid var(--gold2)}
+.f{display:block;width:100%;margin-bottom:10px;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:var(--night);color:var(--ivory);font:inherit;font-size:16px}
+.hint{color:var(--mute);font-size:.88rem;margin:-2px 0 12px}
+.err{color:#ff9b8a;font-size:.92rem;min-height:1.4em;margin-bottom:6px}
+.empty{color:var(--mute);padding:18px 0;text-align:center}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo">مطعم رايس<small>مغنية</small></a>
+    <nav class="links" aria-label="التنقل">
+      <a href="#menu">قائمة الأطباق</a>
+      <a href="#contact">اتصل بنا</a>
+      <a href="#menu" class="btn btn-gold">اطلب الآن</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero">
+  <div class="zel"></div>
+  <svg class="star" viewBox="0 0 400 400" fill="none" stroke="#e0a93b" aria-hidden="true">
+    <g class="s1" stroke-opacity=".35" stroke-width="1.5"><rect x="70" y="70" width="260" height="260"/><rect x="70" y="70" width="260" height="260" transform="rotate(45 200 200)"/></g>
+    <g class="s2" stroke-opacity=".22" stroke-width="1.2"><rect x="30" y="30" width="340" height="340"/><rect x="30" y="30" width="340" height="340" transform="rotate(45 200 200)"/><circle cx="200" cy="200" r="150"/></g>
+    <circle cx="200" cy="200" r="100" stroke-opacity=".2"/>
+  </svg>
+  <div class="wrap in">
+    <span class="badge">مطعم جزائري بلمسة مغربية</span>
+    <h1>رايس<span>مغنية</span></h1>
+    <div class="cta" style="margin-top:28px">
+      <a href="#menu" class="btn btn-gold">🍽️ اطلب من القائمة</a>
+      <a href="tel:+213774191011" class="btn btn-line">📞 للطلب اتصل بنا</a>
+    </div>
+  </div>
+</section>
+
+<!-- HOURS -->
+<section class="hours" id="hours">
+  <div class="wrap">
+    <div class="hbox">
+      <div class="hhead"><h2>أوقات العمل</h2><span class="status" id="status" role="status"></span></div>
+      <div class="hrow"><span class="days">من الإثنين إلى السبت</span><span class="time">11:00 صباحًا – 23:00 ليلًا</span></div>
+      <div class="hrow off"><span class="days">الأحد</span><span class="time">مغلق</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section style="padding-top:8px">
+  <div class="wrap svc">
+    <div class="card"><span class="ic">🛵</span><h3>توصيل سريع</h3><p>توصيل إلى مغنية ونواحيها. اطلب من الموقع أو اتصل بنا مباشرة.</p></div>
+    <div class="card"><span class="ic">🏪</span><h3>استلام من المطعم</h3><p>مقابل الجمارك في مغنية. اطلب مسبقًا واستلم طلبك جاهزًا.</p></div>
+    <div class="card"><span class="ic">👨‍👩‍👧‍👦</span><h3>وجبات عائلية</h3><p>من الطنجية المراكشية بنكهة مغناوية إلى الشواء والكسكس. نطبخ لك كل يوم، ونقدّم خدمة التوصيل إلى باب بيتك.</p></div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="wrap">
+    <h2 class="sec-title">قائمة الأطباق</h2>
+    <p class="sec-sub">أضف ما تريد إلى سلتك، ثم أرسل طلبك مع اختيار التوصيل أو الاستلام.</p>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div id="tabnote"></div>
+    <div class="items" id="items"></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="zel">
+  <div class="wrap">
+    <h2 class="sec-title">تواصل معنا</h2>
+    <p class="sec-sub">مطعم رايس، مقابل الجمارك، مغنية. نفتح من الإثنين إلى السبت، من 11:00 إلى 23:00.</p>
+    <div class="contact">
+      <div class="clist">
+        <a class="crow" href="tel:+213774191011"><span class="ic">🛵</span><span><small>هاتف التوصيل</small><b>0774 19 10 11</b></span></a>
+        <a class="crow" href="tel:+213551894728"><span class="ic">📞</span><span><small>هاتف المطعم</small><b>0551 89 47 28</b></span></a>
+        <a class="crow" id="fbLink" href="#" target="_blank" rel="noopener"><span class="ic">👍</span><span><small>فيسبوك</small><b>Restaurant Raïs _ maghnia</b></span></a>
+        <a class="crow" id="mapLink" href="#" target="_blank" rel="noopener"><span class="ic">📍</span><span><small>الموقع على خرائط جوجل</small><b>افتح الخريطة والاتجاهات</b></span></a>
+      </div>
+      <div class="map"><iframe id="mapFrame" title="موقع مطعم رايس في مغنية" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+    </div>
+    <div class="qrbox" id="qrbox" hidden>
+      <div class="qrimg" id="qr"></div>
+      <div>
+        <h3>امسح الرمز واطلب من هاتفك</h3>
+        <p>وجّه كاميرا هاتفك إلى الرمز لفتح قائمة الأطباق وطلب وجبتك.</p>
+        <button class="btn btn-gold" id="qrdl" style="margin-top:12px">⬇️ حمّل الرمز</button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">© مطعم رايس مغنية. استمتعوا بالجودة في بيوتكم.</div></footer>
+
+<!-- CART -->
+<button class="fab" id="fab" aria-label="عرض السلة"><span id="fabN">0 أطباق</span><span id="fabT">0 دج</span></button>
+<div class="sheet-bg" id="bg"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh">
+  <h2 id="sh">سلة الطلب <button class="x" id="close" aria-label="إغلاق">✕</button></h2>
+  <div id="lines"></div>
+  <div class="total"><span>المجموع</span><span id="sum">0 دج</span></div>
+  <div class="mode">
+    <label><input type="radio" name="mode" value="delivery" checked><span>🛵 توصيل</span></label>
+    <label><input type="radio" name="mode" value="pickup"><span>🏪 استلام من المطعم</span></label>
+  </div>
+  <input class="f" id="name" placeholder="الاسم" autocomplete="name">
+  <input class="f" id="phone" placeholder="رقم الهاتف" type="tel" inputmode="tel" autocomplete="tel">
+  <input class="f" id="addr" placeholder="العنوان بالتفصيل (الحي، الشارع، معلم قريب)" autocomplete="street-address">
+  <p class="hint" id="fee">التوصيل داخل مغنية ونواحيها. نؤكد لك رسوم التوصيل عند تأكيد الطلب.</p>
+  <div class="err" id="err" role="alert"></div>
+  <button class="btn btn-gold" id="send" style="width:100%">إرسال الطلب برسالة نصية</button>
+  <a class="btn btn-line" href="tel:+213774191011" style="width:100%;margin-top:10px">📞 أو اتصل لتأكيد الطلب</a>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+/* ===== إعدادات يمكنك تعديلها ===== */
+const CFG = {
+  orderPhone: "+213774191011", // الرقم الذي يستقبل الطلبات بالرسائل النصية
+  facebook: "https://www.facebook.com/search/top?q=" + encodeURIComponent("Restaurant Raïs _ maghnia"), // ضع رابط الصفحة الرسمية هنا
+  mapQuery: "Restaurant Raïs Maghnia Algérie",     // أو ضع رابط خرائط جوجل المباشر في mapUrl
+  mapUrl: "",
+  siteUrl: ""   // رابط موقعك بعد النشر لرمز QR (إن تُرك فارغًا يُستعمل رابط الصفحة الحالية)
+};
+
+/* ===== القائمة ===== */
+const MENU = [
+ {id:"fri", name:"🔥 قائمة الجمعة", note:"أطباق الجمعة متوفرة للتوصيل.", items:[
+  ["كسكس بلحم الدجاج","Couscous poulet",650],["كسكس باللحم البقر","Couscous viande",600],
+  ["قراتان دجاج (4 فرماج)","Gratin poulet 4 fromages",600],["البكبوكة بلحم الخروف","Bakbouka mouton",650],["البيوش (الحلزون)","Babbouche",400]]},
+ {id:"st", name:"المقبلات والشوربة", items:[
+  ["قارورة حريرة 1.5 لتر","Bouteille Hrira 1.5L",300],["بوراك","Bourak",100],["بسطيلة","Bastilla",150],["ميني برغر","Mini Burger",150],
+  ["ميني كرواسون مالح","Mini Croissant Salé",150],["ميني بيتزا","Mini Pizza",150],["محاجب","Mhajeb",80]]},
+ {id:"sw", name:"السندويتشات والعلب", items:[
+  ["سندويتش عادي","Sandwich Simple",250],["سندويتش مشكل (ابتداءً من)","Sandwich Mixte",300],["سندويتش دجاج / لحم / مرقاز","Sandwich Poulet, Viande, Merguez",500],
+  ["علبة دجاج","Box Poulet",600],["علبة لحم","Box Viande",600],["علبة مشكلة","Box Mixte",700]]},
+ {id:"pl", name:"الأطباق الرئيسية", items:[
+  ["طبق خضروات صغير","Plat Légumes Small",250],["طبق خضروات متوسط","Plat Légumes Moyen",350],["طبق خضروات كبير","Plat Légumes Big",600],
+  ["طبق بكبوكة","Plat Bakbouka",700],["طبق بيوش","Plat Babbouche",400],["سلطة سيزر","Salade César",600],
+  ["طبق مشكل لشخص واحد","Plat Mixte 1 pers.",600],["طبق مشكل لشخصين","Plat Mixte 2 pers.",1000],["طبق مشكل لثلاثة أشخاص","Plat Mixte 3 pers.",1500]]},
+ {id:"gr", name:"الشواء", items:[
+  ["طبق شواء لشخصين","Plat Grillades 2 pers.",2000],["طبق شواء لثلاثة أشخاص","Plat Grillades 3 pers.",3000],["طبق شواء لأربعة أشخاص","Plat Grillades 4 pers.",4000]]},
+ {id:"ds", name:"الحلويات والمشروبات", items:[
+  ["تيراميسو متوسط","Tiramisu Moyen",250],["تيراميسو كبير","Tiramisu Big",350],["تيراميسو علبة","Tiramisu Carvette",600],
+  ["علبة كيك دبي","Box Cake Dubai",200],["سلطة فواكه","Salade de Fruits",250],["عصير طازج","Jus Pressé",300],
+  ["مشروب 33 سل","Boisson 33 cl",60],["علبة","Canette",100],["مشروب 1 لتر","Boisson 1L",150]]}
+];
+MENU.forEach(c=>c.items=c.items.map((x,i)=>({id:c.id+i,ar:x[0],fr:x[1],p:x[2]})));
+const ALL = Object.fromEntries(MENU.flatMap(c=>c.items).map(i=>[i.id,i]));
+const cart = {};
+let cur = MENU[1].id;
+const $ = s => document.querySelector(s);
+const fmt = n => n.toLocaleString("fr-DZ").replace(/\u202f|\u00a0/g," ") + " دج";
+
+/* ===== عرض القائمة ===== */
+function renderTabs(){
+  $("#tabs").innerHTML = MENU.map(c=>`<button class="tab" role="tab" aria-selected="${c.id===cur}" data-t="${c.id}">${c.name}</button>`).join("");
+}
+function renderItems(){
+  const c = MENU.find(x=>x.id===cur);
+  $("#tabnote").innerHTML = c.note ? `<div class="note">${c.note}</div>` : "";
+  $("#items").innerHTML = c.items.map(i=>{
+    const q = cart[i.id]||0;
+    return `<div class="item"><div class="t"><b>${i.ar}</b><small>${i.fr}</small></div><div class="p">${fmt(i.p)}</div>
+    <div class="qty">${q?`<button data-m="${i.id}" aria-label="إنقاص">−</button><span>${q}</span>`:""}<button class="add" data-a="${i.id}" aria-label="إضافة ${i.ar}">+</button></div></div>`;
+  }).join("");
+}
+$("#tabs").addEventListener("click",e=>{const t=e.target.closest("[data-t]");if(t){cur=t.dataset.t;renderTabs();renderItems();}});
+$("#items").addEventListener("click",e=>{
+  const a=e.target.closest("[data-a]"),m=e.target.closest("[data-m]");
+  if(a)change(a.dataset.a,1);if(m)change(m.dataset.m,-1);
+});
+
+/* ===== السلة ===== */
+function total(){return Object.entries(cart).reduce((s,[id,q])=>s+ALL[id].p*q,0)}
+function count(){return Object.values(cart).reduce((a,b)=>a+b,0)}
+function change(id,d){
+  cart[id]=(cart[id]||0)+d; if(cart[id]<=0)delete cart[id];
+  renderItems(); renderCart();
+}
+function renderCart(){
+  const n=count();
+  $("#fab").classList.toggle("on",n>0&&!$("#sheet").classList.contains("on"));
+  $("#fabN").textContent = n+" "+(n>2&&n<11?"أطباق":"طبق");
+  $("#fabT").textContent = fmt(total())+" · عرض السلة";
+  $("#sum").textContent = fmt(total());
+  $("#lines").innerHTML = n? Object.entries(cart).map(([id,q])=>`<div class="line"><span>${ALL[id].ar}<br><small style="color:var(--mute)">${fmt(ALL[id].p)}</small></span>
+    <span class="qty"><button data-m2="${id}" aria-label="إنقاص">−</button><span>${q}</span><button class="add" data-a2="${id}" aria-label="زيادة">+</button></span></div>`).join("")
+    : `<p class="empty">السلة فارغة. اختر أطباقك من القائمة.</p>`;
+  if(!n && $("#sheet").classList.contains("on")) toggle(false);
+}
+$("#lines").addEventListener("click",e=>{
+  const a=e.target.closest("[data-a2]"),m=e.target.closest("[data-m2]");
+  if(a)change(a.dataset.a2,1);if(m)change(m.dataset.m2,-1);
+});
+function toggle(on){
+  $("#sheet").classList.toggle("on",on);$("#bg").classList.toggle("on",on);
+  document.body.style.overflow=on?"hidden":"";renderCartFab();
+}
+function renderCartFab(){$("#fab").classList.toggle("on",count()>0&&!$("#sheet").classList.contains("on"))}
+$("#fab").onclick=()=>toggle(true);$("#close").onclick=$("#bg").onclick=()=>toggle(false);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")toggle(false)});
+
+const mode=()=>document.querySelector("input[name=mode]:checked").value;
+document.querySelectorAll("input[name=mode]").forEach(r=>r.onchange=()=>{
+  const d=mode()==="delivery";
+  $("#addr").style.display=d?"block":"none";
+  $("#fee").innerHTML=d?"التوصيل داخل مغنية ونواحيها. نؤكد لك رسوم التوصيل عند تأكيد الطلب.":`الاستلام من المطعم، مقابل الجمارك في مغنية. <a href="${MAP}" target="_blank" rel="noopener" style="color:var(--gold2);text-decoration:underline">افتح موقعنا في خرائط جوجل</a>`;
+});
+
+function build(){
+  const name=$("#name").value.trim(),phone=$("#phone").value.trim(),addr=$("#addr").value.trim(),d=mode()==="delivery";
+  if(!count()){$("#err").textContent="أضف طبقًا واحدًا على الأقل.";return null}
+  if(!name||phone.replace(/\D/g,"").length<9){$("#err").textContent="أدخل اسمك ورقم هاتف صحيح.";return null}
+  if(d&&!addr){$("#err").textContent="أدخل عنوان التوصيل.";return null}
+  $("#err").textContent="";
+  const lines=Object.entries(cart).map(([id,q])=>`• ${ALL[id].ar} × ${q} = ${fmt(ALL[id].p*q)}`).join("\n");
+  return `طلب جديد من موقع مطعم رايس\n\n${lines}\n\nالمجموع: ${fmt(total())}\nالطريقة: ${d?"توصيل":"استلام من المطعم"}\nالاسم: ${name}\nالهاتف: ${phone}${d?"\nالعنوان: "+addr:""}`;
+}
+$("#send").onclick=()=>{const m=build();if(m)location.href=`sms:${CFG.orderPhone}?&body=${encodeURIComponent(m)}`};
+
+/* ===== الروابط ===== */
+$("#fbLink").href=CFG.facebook;
+const MAP=CFG.mapUrl||`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CFG.mapQuery)}`;
+$("#mapLink").href=MAP;document.querySelectorAll(".maplink").forEach(a=>a.href=MAP);
+$("#mapFrame").src=`https://maps.google.com/maps?q=${encodeURIComponent(CFG.mapQuery)}&hl=ar&z=15&output=embed`;
+
+function status(){
+  const n=new Date(new Date().toLocaleString("en-US",{timeZone:"Africa/Algiers"})),d=n.getDay(),m=n.getHours()*60+n.getMinutes(),el=$("#status");
+  const open=d!==0&&m>=660&&m<1380;
+  el.className="status "+(open?"ok":"no");
+  el.textContent=open?"🟢 مفتوح الآن حتى 23:00":(d!==0&&m<660?"🔴 مغلق الآن، نفتح اليوم 11:00":d===0?"🔴 مغلق اليوم، نفتح غدًا الإثنين 11:00":d===6?"🔴 مغلق الآن، نفتح الإثنين 11:00":"🔴 مغلق الآن، نفتح غدًا 11:00");
+}
+status();setInterval(status,60000);
+try{
+  if(window.QRCode){
+    new QRCode($("#qr"),{text:CFG.siteUrl||location.href.split("#")[0],width:176,height:176,colorDark:"#0f1b2d",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.M});
+    $("#qrbox").hidden=false;
+    $("#qrdl").onclick=()=>{const c=$("#qr canvas");if(!c)return;const a=document.createElement("a");a.href=c.toDataURL("image/png");a.download="rais-maghnia-qr.png";a.click()};
+  }
+}catch(e){}
+renderTabs();renderItems();renderCart();
+</script>
+</body>
+</html>
